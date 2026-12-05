@@ -1,0 +1,24 @@
+.hero__sound-bar {
+  width: 2px;
+  height: 3px;
+  background-color: currentColor;
+  transition: height 0.3s ease;
+}
+
+.hero__sound_on .hero__sound-bar {
+  animation: hero-sound-bar 0.9s ease-in-out infinite alternate;
+}
+
+.hero__sound-bar:nth-child(2) { animation-delay: -0.3s; }
+.hero__sound-bar:nth-child(3) { animation-delay: -0.6s; }
+.hero__sound-bar:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes hero-sound-bar {
+  from {
+    height: 3px;
+  }
+
+  to {
+    height: 14px;
+  }
+}

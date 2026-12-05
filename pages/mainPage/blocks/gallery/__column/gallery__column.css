@@ -1,0 +1,6 @@
+.gallery__column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vw, 24px);
+  min-width: 0;
+}

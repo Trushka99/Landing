@@ -1,0 +1,11 @@
+/* одно видео в панели — по центру, шириной как одна колонка из двух */
+.programmes__videos_single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: calc((var(--programmes-videos-width) - clamp(10px, 2.4vw, 30px)) / 2);
+}
+
+@media (max-width: 560px) {
+  .programmes__videos_single {
+    max-width: var(--programmes-videos-width);
+  }
+}

@@ -1,0 +1,10 @@
+.video-card__caption {
+  position: absolute;
+  left: clamp(14px, 1.8vw, 24px);
+  right: clamp(14px, 1.8vw, 24px);
+  bottom: clamp(12px, 1.6vw, 20px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

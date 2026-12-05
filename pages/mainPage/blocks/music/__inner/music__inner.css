@@ -1,0 +1,15 @@
+.music__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(56px, 8vw, 120px);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+@media (max-width: 900px) {
+  .music__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

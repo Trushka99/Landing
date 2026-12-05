@@ -1,0 +1,4 @@
+.footer__title {
+  font-size: clamp(46px, 7vw, 108px);
+  line-height: 1;
+}

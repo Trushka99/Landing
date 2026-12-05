@@ -1,0 +1,24 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: var(--section-space) 0 36px;
+  background-color: var(--color-ink);
+  color: var(--color-text-light);
+}
+
+/* в private-версии над нижней строкой ничего нет — убираем большой отступ */
+.private .footer {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 140%;
+  height: 80%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201, 165, 107, 0.14), transparent 60%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}

@@ -1,0 +1,26 @@
+.lightbox__image {
+  width: auto;
+  max-width: min(86vw, 1400px);
+  height: auto;
+  max-height: 84vh;
+  max-height: 84dvh;
+  object-fit: contain;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+  user-select: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s var(--ease-out);
+}
+
+.lightbox__image_hidden {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@media (max-width: 700px) {
+  .lightbox__image {
+    max-width: 100vw;
+    max-height: 72vh;
+    max-height: 72dvh;
+  }
+}

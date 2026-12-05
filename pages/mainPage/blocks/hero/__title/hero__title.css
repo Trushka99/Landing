@@ -1,0 +1,14 @@
+.hero__title {
+  margin: 22px 0 30px;
+  font-weight: 300;
+  line-height: 0.9;
+}
+
+/* прячем, пока скрипт не разбил имя на буквы, чтобы не было вспышки текста */
+.js .hero__title {
+  visibility: hidden;
+}
+
+.js .hero__title_ready {
+  visibility: visible;
+}

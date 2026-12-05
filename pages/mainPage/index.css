@@ -1,0 +1,152 @@
+/* Шрифты (Cormorant Garamond + Tenor Sans) подключены через Google Fonts в index.html */
+
+/* page */
+@import url(./blocks/page/page.css);
+@import url(./blocks/page/__sprite/page__sprite.css);
+
+/* heading */
+@import url(./blocks/heading/heading.css);
+@import url(./blocks/heading/__eyebrow/heading__eyebrow.css);
+@import url(./blocks/heading/__title/heading__title.css);
+
+/* button */
+@import url(./blocks/button/button.css);
+
+/* header */
+@import url(./blocks/header/header.css);
+@import url(./blocks/header/__inner/header__inner.css);
+@import url(./blocks/header/__nav/header__nav.css);
+@import url(./blocks/header/__menu/header__menu.css);
+@import url(./blocks/header/__link/header__link.css);
+@import url(./blocks/header/__logo/header__logo.css);
+@import url(./blocks/header/__logo-name/header__logo-name.css);
+@import url(./blocks/header/__logo-role/header__logo-role.css);
+@import url(./blocks/header/__cta/header__cta.css);
+@import url(./blocks/header/__burger/header__burger.css);
+@import url(./blocks/header/__burger-line/header__burger-line.css);
+@import url(./blocks/header/__progress/header__progress.css);
+
+/* mobile-menu */
+@import url(./blocks/mobile-menu/mobile-menu.css);
+@import url(./blocks/mobile-menu/__nav/mobile-menu__nav.css);
+@import url(./blocks/mobile-menu/__link/mobile-menu__link.css);
+@import url(./blocks/mobile-menu/__num/mobile-menu__num.css);
+@import url(./blocks/mobile-menu/__footer/mobile-menu__footer.css);
+@import url(./blocks/mobile-menu/__social/mobile-menu__social.css);
+
+/* hero */
+@import url(./blocks/hero/hero.css);
+@import url(./blocks/hero/__media/hero__media.css);
+@import url(./blocks/hero/__video/hero__video.css);
+@import url(./blocks/hero/__overlay/hero__overlay.css);
+@import url(./blocks/hero/__content/hero__content.css);
+@import url(./blocks/hero/__eyebrow/hero__eyebrow.css);
+@import url(./blocks/hero/__title/hero__title.css);
+@import url(./blocks/hero/__title-line/hero__title-line.css);
+@import url(./blocks/hero/__letter/hero__letter.css);
+@import url(./blocks/hero/__tagline/hero__tagline.css);
+@import url(./blocks/hero/__actions/hero__actions.css);
+@import url(./blocks/hero/__sound/hero__sound.css);
+@import url(./blocks/hero/__sound-bars/hero__sound-bars.css);
+@import url(./blocks/hero/__sound-bar/hero__sound-bar.css);
+@import url(./blocks/hero/__scroll/hero__scroll.css);
+@import url(./blocks/hero/__scroll-text/hero__scroll-text.css);
+@import url(./blocks/hero/__scroll-line/hero__scroll-line.css);
+
+/* about */
+@import url(./blocks/about/about.css);
+@import url(./blocks/about/__deco/about__deco.css);
+@import url(./blocks/about/__inner/about__inner.css);
+@import url(./blocks/about/__media/about__media.css);
+@import url(./blocks/about/__frame/about__frame.css);
+@import url(./blocks/about/__image/about__image.css);
+@import url(./blocks/about/__content/about__content.css);
+@import url(./blocks/about/__lead/about__lead.css);
+@import url(./blocks/about/__text/about__text.css);
+@import url(./blocks/about/__more/about__more.css);
+@import url(./blocks/about/__more-inner/about__more-inner.css);
+@import url(./blocks/about/__bio/about__bio.css);
+@import url(./blocks/about/__toggle/about__toggle.css);
+
+/* marquee */
+@import url(./blocks/marquee/marquee.css);
+@import url(./blocks/marquee/__track/marquee__track.css);
+@import url(./blocks/marquee/__item/marquee__item.css);
+
+/* music */
+@import url(./blocks/music/music.css);
+@import url(./blocks/music/__bg/music__bg.css);
+@import url(./blocks/music/__inner/music__inner.css);
+@import url(./blocks/music/__release/music__release.css);
+@import url(./blocks/music/__disc/music__disc.css);
+@import url(./blocks/music/__cover/music__cover.css);
+@import url(./blocks/music/__info/music__info.css);
+@import url(./blocks/music/__text/music__text.css);
+@import url(./blocks/music/__list/music__list.css);
+@import url(./blocks/music/__track/music__track.css);
+@import url(./blocks/music/__track-num/music__track-num.css);
+@import url(./blocks/music/__track-name/music__track-name.css);
+@import url(./blocks/music/__track-meta/music__track-meta.css);
+@import url(./blocks/music/__track-arrow/music__track-arrow.css);
+
+/* programmes */
+@import url(./blocks/programmes/programmes.css);
+@import url(./blocks/programmes/__inner/programmes__inner.css);
+@import url(./blocks/programmes/__heading/programmes__heading.css);
+@import url(./blocks/programmes/__list/programmes__list.css);
+@import url(./blocks/programmes/__card/programmes__card.css);
+@import url(./blocks/programmes/__image/programmes__image.css);
+@import url(./blocks/programmes/__icon/programmes__icon.css);
+@import url(./blocks/programmes/__label/programmes__label.css);
+@import url(./blocks/programmes/__name/programmes__name.css);
+@import url(./blocks/programmes/__note/programmes__note.css);
+@import url(./blocks/programmes/__stage/programmes__stage.css);
+@import url(./blocks/programmes/__body/programmes__body.css);
+@import url(./blocks/programmes/__box/programmes__box.css);
+@import url(./blocks/programmes/__panel/programmes__panel.css);
+@import url(./blocks/programmes/__videos/programmes__videos.css);
+@import url(./blocks/programmes/__videos/_single/programmes__videos_single.css);
+@import url(./blocks/programmes/__more/programmes__more.css);
+
+/* video-card */
+@import url(./blocks/video-card/video-card.css);
+@import url(./blocks/video-card/__button/video-card__button.css);
+@import url(./blocks/video-card/__thumb/video-card__thumb.css);
+@import url(./blocks/video-card/__play/video-card__play.css);
+@import url(./blocks/video-card/__caption/video-card__caption.css);
+@import url(./blocks/video-card/__title/video-card__title.css);
+@import url(./blocks/video-card/__meta/video-card__meta.css);
+@import url(./blocks/video-card/__frame/video-card__frame.css);
+
+/* gallery */
+@import url(./blocks/gallery/gallery.css);
+@import url(./blocks/gallery/__inner/gallery__inner.css);
+@import url(./blocks/gallery/__grid/gallery__grid.css);
+@import url(./blocks/gallery/__grid/_columns/gallery__grid_columns.css);
+@import url(./blocks/gallery/__column/gallery__column.css);
+@import url(./blocks/gallery/__item/gallery__item.css);
+@import url(./blocks/gallery/__image/gallery__image.css);
+
+/* lightbox */
+@import url(./blocks/lightbox/lightbox.css);
+@import url(./blocks/lightbox/__image/lightbox__image.css);
+@import url(./blocks/lightbox/__counter/lightbox__counter.css);
+@import url(./blocks/lightbox/__btn/lightbox__btn.css);
+
+/* footer */
+@import url(./blocks/footer/footer.css);
+@import url(./blocks/footer/__inner/footer__inner.css);
+@import url(./blocks/footer/__cta/footer__cta.css);
+@import url(./blocks/footer/__title/footer__title.css);
+@import url(./blocks/footer/__text/footer__text.css);
+@import url(./blocks/footer/__social-list/footer__social-list.css);
+@import url(./blocks/footer/__social-link/footer__social-link.css);
+@import url(./blocks/footer/__social-icon/footer__social-icon.css);
+@import url(./blocks/footer/__social-name/footer__social-name.css);
+@import url(./blocks/footer/__bottom/footer__bottom.css);
+@import url(./blocks/footer/__logo/footer__logo.css);
+@import url(./blocks/footer/__nav/footer__nav.css);
+@import url(./blocks/footer/__link/footer__link.css);
+
+/* reveal */
+@import url(./blocks/reveal/reveal.css);

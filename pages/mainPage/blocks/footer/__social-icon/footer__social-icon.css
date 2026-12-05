@@ -1,0 +1,10 @@
+.footer__social-icon {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.footer__social-link:hover .footer__social-icon {
+  transform: translateY(-4px);
+}

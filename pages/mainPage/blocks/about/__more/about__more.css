@@ -1,0 +1,15 @@
+/* полная биография — под фото и коротким текстом, на всю ширину контейнера.
+   Плавное раскрытие по высоте через grid-template-rows: 0fr -> 1fr */
+.about__more {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  transition: grid-template-rows 0.8s var(--ease-out);
+}
+
+.about__more_open {
+  grid-template-rows: 1fr;
+}

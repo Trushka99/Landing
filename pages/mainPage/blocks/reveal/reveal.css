@@ -1,0 +1,36 @@
+/* появление при скролле; класс reveal_visible ставит animation.js */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1.1s var(--ease-out) var(--delay, 0s),
+    transform 1.3s var(--ease-out) var(--delay, 0s),
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out);
+}
+
+.js .reveal_visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* фото «проявляется» шторкой снизу вверх с лёгким зумом */
+.js .reveal_curtain {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s var(--ease-out) var(--delay, 0s);
+}
+
+.js .reveal_curtain > img {
+  transform: scale(1.2);
+  transition: transform 2.2s var(--ease-out) var(--delay, 0s);
+}
+
+.js .reveal_curtain.reveal_visible {
+  clip-path: inset(-30%);
+}
+
+.js .reveal_curtain.reveal_visible > img {
+  transform: none;
+}

@@ -1,0 +1,21 @@
+/* плавное раскрытие по высоте через grid-template-rows: 0fr -> 1fr */
+.programmes__stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s var(--ease-out);
+}
+
+.programmes_open .programmes__stage {
+  grid-template-rows: 1fr;
+}
+
+/* на телефоне media.js переносит панель прямо под нажатую плитку (внутрь списка);
+   отрицательные поля растягивают её на всю ширину экрана */
+.programmes__stage_inline {
+  margin: 0 calc(-1 * var(--gutter));
+}
+
+.programmes__stage_inline .programmes__box {
+  margin-top: 16px;
+}

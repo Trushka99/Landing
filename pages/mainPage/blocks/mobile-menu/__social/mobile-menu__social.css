@@ -1,0 +1,12 @@
+.mobile-menu__social {
+  color: var(--color-text-light-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.mobile-menu__social:hover {
+  color: var(--color-gold);
+}

@@ -1,0 +1,9 @@
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(12, 15, 16, 0.96) 0%, rgba(12, 15, 16, 0.45) 32%, rgba(12, 15, 16, 0) 62%),
+    linear-gradient(90deg, rgba(12, 15, 16, 0.55) 0%, rgba(12, 15, 16, 0) 60%),
+    rgba(12, 15, 16, 0.15);
+}

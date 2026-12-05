@@ -1,0 +1,10 @@
+.lightbox__counter {
+  position: absolute;
+  top: 38px;
+  left: var(--gutter);
+  color: var(--color-text-light-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+}

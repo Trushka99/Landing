@@ -1,0 +1,48 @@
+/* виниловая пластинка выезжает из-под обложки, когда блок появляется на экране */
+.music__disc {
+  position: absolute;
+  top: 50%;
+  left: 4%;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(242, 236, 226, 0.1);
+  transform: translate(0, -50%);
+  transition: transform 1.8s var(--ease-out) 0.5s;
+}
+
+.music__disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--color-ink) 0 2.5%, var(--color-gold) 3% 16%, #0b0b0b 16.5% 18%, transparent 18.5%),
+    conic-gradient(
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(255, 255, 255, 0.1) 40deg,
+      rgba(255, 255, 255, 0) 90deg,
+      rgba(255, 255, 255, 0) 180deg,
+      rgba(255, 255, 255, 0.1) 220deg,
+      rgba(255, 255, 255, 0) 270deg
+    ),
+    repeating-radial-gradient(circle, #111 0 1px, #1c1c1c 1.5px 3px);
+  animation: music-disc 7s linear infinite;
+}
+
+.music__release.reveal_visible .music__disc {
+  transform: translate(62%, -50%);
+}
+
+.music__release:hover .music__disc {
+  transform: translate(70%, -50%);
+  transition-delay: 0s;
+}
+
+@keyframes music-disc {
+  to {
+    transform: rotate(1turn);
+  }
+}

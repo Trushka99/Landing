@@ -1,0 +1,6 @@
+.programmes__panel {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  animation: fade-up 0.8s var(--ease-out);
+}

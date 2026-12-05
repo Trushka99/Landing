@@ -1,0 +1,5 @@
+.gallery {
+  padding: var(--section-space) 0;
+  background-color: var(--color-cream);
+  color: var(--color-text-dark);
+}

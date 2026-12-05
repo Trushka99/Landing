@@ -1,0 +1,11 @@
+.music__release {
+  position: relative;
+  width: min(64%, 380px);
+}
+
+@media (max-width: 900px) {
+  .music__release {
+    width: min(60%, 340px);
+    margin-left: 4%;
+  }
+}

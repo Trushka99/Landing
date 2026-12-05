@@ -1,0 +1,13 @@
+/* visibility с задержкой: панель видна, пока блок схлопывается,
+   а в закрытом состоянии её кнопки не ловят фокус с клавиатуры */
+.programmes__body {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear 0.8s;
+}
+
+.programmes_open .programmes__body {
+  visibility: visible;
+  transition-delay: 0s;
+}

@@ -1,0 +1,8 @@
+.hero__scroll-text {
+  margin-right: -0.32em;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}

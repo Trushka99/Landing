@@ -1,0 +1,14 @@
+.header__burger {
+  position: relative;
+  display: none;
+  justify-self: end;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+}
+
+@media (max-width: 1024px) {
+  .header__burger {
+    display: block;
+  }
+}

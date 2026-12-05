@@ -1,0 +1,14 @@
+.header__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold-deep), var(--color-gold));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+.header_menu-open .header__progress {
+  opacity: 0;
+}

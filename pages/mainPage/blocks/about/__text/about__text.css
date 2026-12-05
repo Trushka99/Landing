@@ -1,0 +1,5 @@
+.about__text {
+  color: var(--color-text-dark-muted);
+  font-size: 20px;
+  line-height: 1.7;
+}

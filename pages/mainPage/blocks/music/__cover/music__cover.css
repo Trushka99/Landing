@@ -1,0 +1,15 @@
+.music__cover {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 30%;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.music__release:hover .music__cover {
+  transform: translateY(-6px) rotate(-1deg);
+}

@@ -1,0 +1,6 @@
+.music__text {
+  margin-bottom: 36px;
+  color: var(--color-text-light-muted);
+  font-size: 20px;
+  line-height: 1.7;
+}

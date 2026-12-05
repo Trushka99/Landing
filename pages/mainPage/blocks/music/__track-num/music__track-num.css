@@ -1,0 +1,6 @@
+.music__track-num {
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}

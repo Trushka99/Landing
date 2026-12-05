@@ -1,0 +1,29 @@
+.programmes__box {
+  --box-bg: #151a1c;
+  --box-line: rgba(201, 165, 107, 0.35);
+
+  position: relative;
+  margin-top: 24px;
+  padding: clamp(20px, 3.4vh, 36px) 0;
+  border-top: 1px solid var(--box-line);
+  background: linear-gradient(180deg, var(--box-bg), var(--color-ink));
+}
+
+/* ромбик-указатель под открытой карточкой; --pointer-x считает media.js */
+.programmes__box::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: var(--pointer-x, 50%);
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-top: 1px solid var(--box-line);
+  border-left: 1px solid var(--box-line);
+  background-color: var(--box-bg);
+  transform: rotate(45deg);
+}
+
+.programmes_open .programmes__box::before {
+  transition: left 0.7s var(--ease-out);
+}

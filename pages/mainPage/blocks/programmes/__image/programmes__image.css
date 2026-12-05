@@ -1,0 +1,36 @@
+.programmes__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  filter: brightness(0.9) grayscale(0);
+  transform: scale(1.02);
+  transition:
+    transform 1.4s var(--ease-out),
+    filter 0.6s ease;
+}
+
+/* наведение (только мышью — на телефоне :hover «залипает» после тапа):
+   плитка темнеет и становится чёрно-белой */
+@media (hover: hover) {
+  .programmes__card:hover .programmes__image {
+    filter: brightness(0.55) grayscale(1);
+    transform: scale(1.06);
+  }
+}
+
+/* когда одно направление открыто, остальные тоже чёрно-белые */
+.programmes_open .programmes__card:not(.programmes__card_active) .programmes__image {
+  filter: brightness(0.55) grayscale(1);
+}
+
+/* открытое — всегда в цвете, даже под курсором */
+.programmes .programmes__card_active .programmes__image {
+  filter: brightness(1) grayscale(0);
+}
+
+@media (max-width: 600px) {
+  .programmes__image {
+    object-position: 50% 30%;
+  }
+}

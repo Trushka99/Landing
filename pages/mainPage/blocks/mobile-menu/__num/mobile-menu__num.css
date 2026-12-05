@@ -1,0 +1,7 @@
+.mobile-menu__num {
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0.2em;
+}

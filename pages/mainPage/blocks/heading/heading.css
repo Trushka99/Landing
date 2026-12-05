@@ -1,0 +1,7 @@
+.heading {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.heading_center {
+  text-align: center;
+}

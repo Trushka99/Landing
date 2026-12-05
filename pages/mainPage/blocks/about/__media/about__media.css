@@ -1,0 +1,32 @@
+.about__media {
+  position: relative;
+  padding: 0 16% 20% 0;
+}
+
+/* тонкий золотой уголок за фотографией */
+.about__media::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: -28px;
+  width: 46%;
+  height: 46%;
+  border-top: 1px solid var(--color-gold-deep);
+  border-left: 1px solid var(--color-gold-deep);
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+  .about__media {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .about__media::before {
+    top: -14px;
+    left: -14px;
+  }
+}

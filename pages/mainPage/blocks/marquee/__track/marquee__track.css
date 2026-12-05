@@ -1,0 +1,16 @@
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+/* в треке две одинаковые половины, поэтому сдвиг на -50% зациклен без шва */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

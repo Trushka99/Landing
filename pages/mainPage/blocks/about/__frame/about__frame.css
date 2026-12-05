@@ -1,0 +1,22 @@
+.about__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-paper);
+}
+
+.about__frame_accent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  aspect-ratio: 2 / 3;
+  border: 10px solid var(--color-cream);
+  box-shadow: 0 40px 70px -30px rgba(29, 27, 24, 0.45);
+}
+
+@media (max-width: 600px) {
+  .about__frame_accent {
+    border-width: 6px;
+  }
+}

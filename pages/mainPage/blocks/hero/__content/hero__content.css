@@ -1,0 +1,6 @@
+.hero__content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 140px var(--gutter) clamp(110px, 15vh, 160px);
+}

@@ -1,0 +1,8 @@
+.hero__tagline {
+  margin-bottom: 40px;
+  color: var(--color-text-light-muted);
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-style: italic;
+  font-weight: 400;
+  animation: fade-up 1.2s var(--ease-out) 1.3s backwards;
+}

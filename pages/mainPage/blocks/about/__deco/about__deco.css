@@ -1,0 +1,14 @@
+.about__deco {
+  position: absolute;
+  top: clamp(24px, 5vw, 64px);
+  right: -0.06em;
+  color: transparent;
+  font-size: clamp(120px, 21vw, 340px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(148, 112, 60, 0.3);
+  pointer-events: none;
+  user-select: none;
+}

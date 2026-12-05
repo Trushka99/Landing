@@ -1,0 +1,9 @@
+.about__content {
+  max-width: 540px;
+}
+
+@media (max-width: 900px) {
+  .about__content {
+    max-width: none;
+  }
+}

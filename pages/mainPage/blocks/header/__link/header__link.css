@@ -1,0 +1,36 @@
+.header__link {
+  position: relative;
+  display: inline-block;
+  padding: 10px 0;
+  color: rgba(242, 236, 226, 0.78);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.header__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.24em;
+  bottom: 2px;
+  height: 1px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.header__link:hover,
+.header__link_active {
+  color: var(--color-text-light);
+}
+
+.header__link:hover::after,
+.header__link_active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}

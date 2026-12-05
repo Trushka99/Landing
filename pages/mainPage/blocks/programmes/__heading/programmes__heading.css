@@ -1,0 +1,4 @@
+/* микс с .heading: в этом разделе заголовок ближе к фото */
+.programmes__heading {
+  margin-bottom: clamp(20px, 3vw, 32px);
+}

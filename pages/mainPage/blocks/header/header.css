@@ -1,0 +1,50 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  color: var(--color-text-light);
+  transition:
+    transform 0.6s var(--ease-out),
+    background-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* мягкое затемнение сверху, пока хедер прозрачный поверх видео */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -60px;
+  z-index: -1;
+  background: linear-gradient(rgba(6, 8, 9, 0.6), rgba(6, 8, 9, 0));
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.header_scrolled {
+  background-color: rgba(12, 15, 16, 0.78);
+  box-shadow: 0 1px 0 var(--color-line-light);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.header_scrolled::before {
+  opacity: 0;
+}
+
+.header_hidden {
+  transform: translateY(-100%);
+}
+
+.header_menu-open {
+  background-color: transparent;
+  box-shadow: none;
+  transform: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header_menu-open::before {
+  opacity: 0;
+}

@@ -1,0 +1,13 @@
+.gallery__image {
+  width: 100%;
+  height: auto;
+  filter: saturate(0.85);
+  transition:
+    transform 1.4s var(--ease-out),
+    filter 0.8s ease;
+}
+
+.gallery__item:hover .gallery__image {
+  filter: saturate(1.05);
+  transform: scale(1.06);
+}

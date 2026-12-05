@@ -1,0 +1,17 @@
+.programmes__name {
+  padding: 0.1em 0.22em 0.02em;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, min(3.6vw, 5.4vh), 56px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .programmes__name {
+    font-size: 36px;
+  }
+}

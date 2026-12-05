@@ -1,0 +1,52 @@
+/* «плюс» в углу — превращается в «крестик» у открытого направления */
+.programmes__icon {
+  position: absolute;
+  top: clamp(14px, 2vw, 28px);
+  right: clamp(14px, 2vw, 28px);
+  z-index: 3;
+  width: clamp(32px, 3.4vw, 46px);
+  height: clamp(32px, 3.4vw, 46px);
+  border: 1px solid rgba(242, 236, 226, 0.7);
+  border-radius: 50%;
+  background-color: rgba(12, 15, 16, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.6s var(--ease-out),
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.programmes__icon::before,
+.programmes__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  height: 1px;
+  background-color: var(--color-text-light);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.4s ease;
+}
+
+.programmes__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+@media (hover: hover) {
+  .programmes__card:hover .programmes__icon {
+    border-color: var(--color-gold);
+  }
+}
+
+.programmes__card_active .programmes__icon {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
+}
+
+.programmes__card_active .programmes__icon::before,
+.programmes__card_active .programmes__icon::after {
+  background-color: var(--color-ink);
+}

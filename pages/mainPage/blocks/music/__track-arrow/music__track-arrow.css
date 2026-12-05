@@ -1,0 +1,39 @@
+.music__track-arrow {
+  position: relative;
+  align-self: center;
+  justify-self: end;
+  width: 11px;
+  height: 11px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  opacity: 0.5;
+  transition:
+    transform 0.5s var(--ease-out),
+    opacity 0.3s ease,
+    color 0.3s ease;
+}
+
+.music__track-arrow::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  width: 15px;
+  height: 1px;
+  background-color: currentColor;
+  transform: rotate(-45deg);
+  transform-origin: right;
+}
+
+.music__track:hover .music__track-arrow {
+  color: var(--color-gold);
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 600px) {
+  .music__track-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

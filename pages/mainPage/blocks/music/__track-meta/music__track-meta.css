@@ -1,0 +1,13 @@
+.music__track-meta {
+  color: var(--color-text-light-muted);
+  font-size: 17px;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .music__track-meta {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

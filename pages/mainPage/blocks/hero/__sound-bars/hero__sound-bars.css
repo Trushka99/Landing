@@ -1,0 +1,6 @@
+.hero__sound-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}

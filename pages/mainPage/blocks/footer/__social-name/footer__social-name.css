@@ -1,0 +1,13 @@
+.footer__social-name {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .footer__social-name {
+    display: none;
+  }
+}

@@ -1,0 +1,9 @@
+.header__cta {
+  margin-left: 4px;
+}
+
+@media (max-width: 1240px) {
+  .header__cta {
+    display: none;
+  }
+}

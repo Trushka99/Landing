@@ -1,0 +1,14 @@
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--color-ink);
+  background-position: center;
+  background-size: cover;
+  will-change: transform;
+}
+
+/* если видео не стартовало (энергосбережение, ошибка сети) — показываем фото */
+.hero__media_fallback {
+  background-image: url("../../../../../Images/web/sofa-1920.jpg");
+}

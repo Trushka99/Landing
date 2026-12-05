@@ -1,0 +1,27 @@
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  animation: fade-up 1.2s var(--ease-out) 0.2s backwards;
+}
+
+.hero__eyebrow::before {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: left;
+  animation: hero-line 1.4s var(--ease-out) 0.2s backwards;
+}
+
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+  }
+}

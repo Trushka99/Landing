@@ -1,0 +1,5 @@
+.footer__text {
+  max-width: 540px;
+  margin: 28px 0 44px;
+  color: var(--color-text-light-muted);
+}

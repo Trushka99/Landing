@@ -1,0 +1,17 @@
+.programmes__note {
+  padding: 7px 10px 6px;
+  background-color: var(--color-ink);
+  color: var(--color-text-light);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* три узкие плитки в ряд — подпись не помещается; на телефоне плитки широкие, там она снова есть */
+@media (min-width: 601px) and (max-width: 760px) {
+  .programmes__note {
+    display: none;
+  }
+}

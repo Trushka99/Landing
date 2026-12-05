@@ -1,0 +1,30 @@
+.header__logo-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-gold);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.header__logo-role::before,
+.header__logo-role::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.6;
+}
+
+@media (max-width: 1024px) {
+  .header__logo-role {
+    font-size: 15px;
+  }
+
+  .header__logo-role::before {
+    display: none;
+  }
+}

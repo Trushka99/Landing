@@ -1,0 +1,17 @@
+.music {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  padding: var(--section-space) 0;
+  color: var(--color-text-light);
+}
+
+.music::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(12, 15, 16, 0.9) 0%, rgba(12, 15, 16, 0.6) 55%, rgba(12, 15, 16, 0.85) 100%),
+    linear-gradient(0deg, rgba(12, 15, 16, 0.7), rgba(12, 15, 16, 0) 30%, rgba(12, 15, 16, 0) 70%, rgba(12, 15, 16, 0.7));
+}

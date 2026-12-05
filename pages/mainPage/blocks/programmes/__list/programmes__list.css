@@ -1,0 +1,13 @@
+.programmes__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vw, 30px);
+}
+
+/* на телефонах плитки идут столбиком */
+@media (max-width: 600px) {
+  .programmes__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

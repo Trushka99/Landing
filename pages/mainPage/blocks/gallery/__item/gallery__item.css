@@ -1,0 +1,49 @@
+.gallery__item {
+  position: relative;
+  display: block;
+  margin-bottom: clamp(10px, 1.6vw, 24px);
+  overflow: hidden;
+  break-inside: avoid;
+  background-color: var(--color-paper);
+  cursor: zoom-in;
+}
+
+/* кольцо с плюсом при наведении */
+.gallery__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border: 1px solid rgba(242, 236, 226, 0.8);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s var(--ease-out);
+}
+
+.gallery__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--color-cream), var(--color-cream)) center / 26px 1px no-repeat,
+    linear-gradient(var(--color-cream), var(--color-cream)) center / 1px 26px no-repeat,
+    rgba(12, 15, 16, 0.22);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.gallery__item:hover::before {
+  opacity: 1;
+  transform: none;
+}
+
+.gallery__item:hover::after {
+  opacity: 1;
+}

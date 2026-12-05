@@ -1,0 +1,13 @@
+.programmes__videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vw, 30px);
+  max-width: var(--programmes-videos-width);
+  margin: 0 auto;
+}
+
+@media (max-width: 560px) {
+  .programmes__videos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

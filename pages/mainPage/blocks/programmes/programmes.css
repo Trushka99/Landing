@@ -1,0 +1,24 @@
+.programmes {
+  /* ширина ряда видео: фото (до 52vh) + видео (~33vh) вместе занимают ~90% высоты экрана */
+  --programmes-videos-width: calc(118vh - 55px);
+
+  position: relative;
+  overflow: hidden;
+  padding: clamp(40px, min(6vw, 8vh), 80px) 0;
+  background-color: var(--color-ink);
+  color: var(--color-text-light);
+}
+
+/* свечение в px, а не в % от высоты: иначе при раскрытии видео оно растёт вверх,
+   и браузер (scroll anchoring) сдвигает страницу */
+.programmes::before {
+  content: "";
+  position: absolute;
+  top: -280px;
+  left: 50%;
+  width: 120%;
+  height: 900px;
+  background: radial-gradient(ellipse at center, rgba(201, 165, 107, 0.12), transparent 65%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}

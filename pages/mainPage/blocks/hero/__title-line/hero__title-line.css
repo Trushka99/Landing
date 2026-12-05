@@ -1,0 +1,18 @@
+.hero__title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__title-line_italic {
+  margin-left: -0.04em;
+  font-size: clamp(60px, 11.5vw, 190px);
+  font-style: italic;
+  letter-spacing: -0.015em;
+}
+
+.hero__title-line_caps {
+  padding-left: clamp(36px, 9vw, 170px);
+  font-size: clamp(36px, 6.4vw, 108px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}

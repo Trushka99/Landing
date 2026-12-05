@@ -1,0 +1,6 @@
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  animation: fade-up 1.2s var(--ease-out) 1.5s backwards;
+}

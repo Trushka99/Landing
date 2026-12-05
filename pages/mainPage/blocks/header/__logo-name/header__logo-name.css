@@ -1,0 +1,23 @@
+.header__logo-name {
+  margin-right: -0.28em;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .header__logo-name {
+    font-size: 17px;
+    letter-spacing: 0.22em;
+  }
+}
+
+@media (max-width: 374px) {
+  .header__logo-name {
+    font-size: 15px;
+    letter-spacing: 0.16em;
+  }
+}

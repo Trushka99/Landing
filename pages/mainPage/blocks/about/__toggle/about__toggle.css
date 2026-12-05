@@ -1,0 +1,17 @@
+.about__toggle {
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.about__toggle::after {
+  content: "+";
+  font-family: var(--font-serif);
+  font-size: 22px;
+  letter-spacing: 0;
+  text-indent: 0;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.about__toggle[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}

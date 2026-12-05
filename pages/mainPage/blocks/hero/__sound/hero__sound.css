@@ -1,0 +1,22 @@
+.hero__sound {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(36px, 6vh, 60px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  color: var(--color-text-light-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  animation: fade-in 1.2s ease 1.9s backwards;
+}
+
+.hero__sound:hover,
+.hero__sound_on {
+  color: var(--color-text-light);
+}

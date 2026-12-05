@@ -1,0 +1,10 @@
+.gallery__grid {
+  columns: 3;
+  column-gap: clamp(10px, 1.6vw, 24px);
+}
+
+@media (max-width: 900px) {
+  .gallery__grid {
+    columns: 2;
+  }
+}

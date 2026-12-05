@@ -1,0 +1,20 @@
+.heading__title {
+  color: var(--color-text-dark);
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5.4vw, 76px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.heading__title em {
+  color: var(--color-gold-deep);
+}
+
+.heading_light .heading__title {
+  color: var(--color-text-light);
+}
+
+.heading_light .heading__title em {
+  color: var(--color-gold);
+}
