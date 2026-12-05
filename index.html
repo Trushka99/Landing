@@ -1,20 +1,976 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nastasia — Violinist</title>
-    <!-- Главная лежит в pages/mainPage. Параметры (?private) и якорь (#about) переносим с собой -->
+    <link rel="icon" type="image/svg+xml" href="Images/icon.svg" />
+    <meta
+      name="description"
+      content="Anastasiia Pinchuk — violinist. Concerts, private events, show programmes and studio recordings."
+    />
+    <meta name="theme-color" content="#0c0f10" />
     <script>
-      location.replace("pages/mainPage/index.html" + location.search + location.hash);
+      document.documentElement.classList.add("js");
+      // private-версия (…/?private или /private/): всё с атрибутом data-contact скрыто
+      if (new URLSearchParams(location.search).has("private")) {
+        document.documentElement.classList.add("private");
+      }
     </script>
-    <meta http-equiv="refresh" content="0; url=pages/mainPage/index.html" />
-    <style>
-      body { margin: 0; background: #0c0f10; }
-      a { display: block; padding: 40px; color: #c9a56b; font: 14px/1.4 Arial, sans-serif; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Tenor+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./index.css" rel="stylesheet" type="text/css" />
   </head>
-  <body>
-    <noscript><a href="pages/mainPage/index.html">Open the site</a></noscript>
+  <body class="page">
+    <svg class="page__sprite" aria-hidden="true">
+      <symbol id="icon-instagram" viewBox="0 0 50 50">
+        <path
+          d="M16 3C8.83 3 3 8.83 3 16v18c0 7.17 5.83 13 13 13h18c7.17 0 13-5.83 13-13V16c0-7.17-5.83-13-13-13H16zm0 2h18c6.09 0 11 4.91 11 11v18c0 6.09-4.91 11-11 11H16C9.91 45 5 40.09 5 34V16C5 9.91 9.91 5 16 5zm21 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-12 3c-6.06 0-11 4.94-11 11s4.94 11 11 11 11-4.94 11-11-4.94-11-11-11zm0 2c4.98 0 9 4.02 9 9s-4.02 9-9 9-9-4.02-9-9 4.02-9 9-9z"
+        />
+      </symbol>
+      <symbol id="icon-youtube" viewBox="0 0 50 50">
+        <path
+          fill-rule="evenodd"
+          d="M13 10h24a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9V19a9 9 0 0 1 9-9zm0 2a7 7 0 0 0-7 7v12a7 7 0 0 0 7 7h24a7 7 0 0 0 7-7V19a7 7 0 0 0-7-7H13zm8 6l11 7-11 7V18z"
+        />
+      </symbol>
+      <symbol id="icon-tiktok" viewBox="0 0 50 50">
+        <path
+          d="M9 4C6.25 4 4 6.25 4 9v32c0 2.75 2.25 5 5 5h32c2.75 0 5-2.25 5-5V9c0-2.75-2.25-5-5-5H9zm0 2h32c1.67 0 3 1.33 3 3v32c0 1.67-1.33 3-3 3H9c-1.67 0-3-1.33-3-3V9c0-1.67 1.33-3 3-3zm17.04 4a1 1 0 0 0-1 1l-.04 19.59c0 1.82-1.65 3.3-3.53 3.3a3.35 3.35 0 1 1 .41-6.66A1 1 0 0 0 23 26.24v-4.2a1 1 0 0 0-.94-1c-.16-.01-.35-.03-.59-.03-5.25 0-9.53 4.28-9.53 9.53s4.28 9.53 9.53 9.53S31 35.79 31 30.54v-9.05a8.27 8.27 0 0 0 6.05 1.86 1 1 0 0 0 .91-1v-4.67a1 1 0 0 0-.93-1 6.25 6.25 0 0 1-5.98-5.79 1 1 0 0 0-.99-.89h-4.02zm1 2h2.28a8.27 8.27 0 0 0 6.64 6.45v2.86a6.24 6.24 0 0 1-5.12-2.86 1 1 0 0 0-1.84.55v11.54a7.53 7.53 0 1 1-8-7.43v2.18a5.36 5.36 0 0 0 .47 10.69c2.93 0 5.53-2.3 5.53-5.3l.04-18.59z"
+        />
+      </symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linejoin="round"
+          d="M3.6 20.4l1.24-4.55A8.5 8.5 0 1 1 7.95 18.96z"
+        />
+        <path
+          d="M9.06 7.7c.3-.4.85-.38 1.07.06l.8 1.6c.14.3.08.64-.15.87l-.48.48a5.9 5.9 0 0 0 2.98 2.98l.48-.48c.23-.23.58-.29.87-.15l1.6.8c.44.22.46.77.06 1.07l-.62.62c-.65.65-1.66.78-2.48.36a10.4 10.4 0 0 1-4.5-4.5c-.42-.82-.29-1.83.36-2.48z"
+        />
+      </symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24">
+        <g
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linecap="round"
+        >
+          <path
+            d="M10.2 13.8a3.9 3.9 0 0 0 5.5 0l3.1-3.1a3.9 3.9 0 0 0-5.5-5.5l-1.3 1.3"
+          />
+          <path
+            d="M13.8 10.2a3.9 3.9 0 0 0-5.5 0l-3.1 3.1a3.9 3.9 0 0 0 5.5 5.5l1.3-1.3"
+          />
+        </g>
+      </symbol>
+    </svg>
+    <header class="header">
+      <div class="header__inner">
+        <nav class="header__nav header__nav_left" aria-label="Main">
+          <ul class="header__menu">
+            <li><a class="header__link" href="#about">About</a></li>
+            <li><a class="header__link" href="#music">Music</a></li>
+            <li><a class="header__link" href="#programmes">Programmes</a></li>
+          </ul>
+        </nav>
+
+        <a
+          class="header__logo"
+          href="#top"
+          aria-label="Anastasiia Pinchuk — to top"
+        >
+          <span class="header__logo-name">Nastasia</span>
+          <span class="header__logo-role">violinist</span>
+        </a>
+
+        <nav class="header__nav header__nav_right" aria-label="Secondary">
+          <ul class="header__menu">
+            <li><a class="header__link" href="#gallery">Gallery</a></li>
+            <li data-contact>
+              <a class="header__link" href="#contact">Contact</a>
+            </li>
+          </ul>
+          <a
+            class="button button_light button_small header__cta"
+            href="#contact"
+            data-contact
+            >Booking</a
+          >
+        </nav>
+
+        <button
+          class="header__burger"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="header__burger-line"></span>
+          <span class="header__burger-line"></span>
+        </button>
+      </div>
+      <div class="header__progress"></div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" inert>
+      <nav class="mobile-menu__nav" aria-label="Mobile">
+        <a class="mobile-menu__link" href="#about"
+          ><span class="mobile-menu__num">01</span>About</a
+        >
+        <a class="mobile-menu__link" href="#music"
+          ><span class="mobile-menu__num">02</span>Music</a
+        >
+        <a class="mobile-menu__link" href="#programmes"
+          ><span class="mobile-menu__num">03</span>Programmes</a
+        >
+        <a class="mobile-menu__link" href="#gallery"
+          ><span class="mobile-menu__num">04</span>Gallery</a
+        >
+        <a class="mobile-menu__link" href="#contact" data-contact
+          ><span class="mobile-menu__num">05</span>Contact</a
+        >
+      </nav>
+      <div class="mobile-menu__footer" data-contact>
+        <a
+          class="mobile-menu__social"
+          href="https://www.instagram.com/nastasiya/"
+          target="_blank"
+          rel="noopener"
+          >Instagram</a
+        >
+        <a
+          class="mobile-menu__social"
+          href="https://www.instagram.com/nastasiya.show/"
+          target="_blank"
+          rel="noopener"
+          >Instagram Show</a
+        >
+        <a
+          class="mobile-menu__social"
+          href="https://www.tiktok.com/@nastasiya.music"
+          target="_blank"
+          rel="noopener"
+          >TikTok</a
+        >
+        <a
+          class="mobile-menu__social"
+          href="https://www.youtube.com/@nastasiya_music"
+          target="_blank"
+          rel="noopener"
+          >YouTube</a
+        >
+        <!-- TODO: вписать номер WhatsApp вместо XXXXXXXXXXX (только цифры, с кодом страны) -->
+        <a
+          class="mobile-menu__social"
+          href="https://wa.me/XXXXXXXXXXX"
+          target="_blank"
+          rel="noopener"
+          >WhatsApp</a
+        >
+      </div>
+    </div>
+
+    <main class="main">
+      <section class="hero" id="top">
+        <div class="hero__media" data-parallax="0.35">
+          <video
+            class="hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          >
+            <source
+              src="Images/9B6727FA-8EA3-44F4-BB87-88258121A5E3.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow">Violinist</p>
+          <h1 class="hero__title" aria-label="Anastasiia Pinchuk">
+            <span class="hero__title-line hero__title-line_caps" data-split
+              >Nastasia</span
+            >
+          </h1>
+          <p class="hero__tagline">Classical soul &middot; modern sound</p>
+          <div class="hero__actions">
+            <a class="button button_filled" href="#programmes">Watch videos</a>
+            <a class="button button_light" href="#contact" data-contact
+              >Booking</a
+            >
+          </div>
+        </div>
+
+        <button class="hero__sound" type="button" aria-pressed="false">
+          <span class="hero__sound-bars" aria-hidden="true">
+            <span class="hero__sound-bar"></span>
+            <span class="hero__sound-bar"></span>
+            <span class="hero__sound-bar"></span>
+            <span class="hero__sound-bar"></span>
+          </span>
+          <span class="hero__sound-label">Sound on</span>
+        </button>
+
+        <a class="hero__scroll" href="#about" aria-label="Scroll down">
+          <span class="hero__scroll-text">Scroll</span>
+          <span class="hero__scroll-line"></span>
+        </a>
+      </section>
+
+      <section class="about" id="about">
+        <span class="about__deco" aria-hidden="true" data-parallax="0.15"
+          >violin</span
+        >
+        <div class="about__inner">
+          <div class="about__media">
+            <div class="about__frame reveal reveal_curtain">
+              <img
+                class="about__image"
+                src="Images/web/portrait-1000.jpg"
+                width="1000"
+                height="1500"
+                alt="Anastasiia Pinchuk in a black gown with a violin in a spotlight"
+                loading="lazy"
+              />
+            </div>
+            <div
+              class="about__frame about__frame_accent reveal reveal_curtain"
+              style="--delay: 0.3s"
+              data-parallax="-0.12"
+            >
+              <img
+                class="about__image"
+                src="Images/web/street-700.jpg"
+                width="700"
+                height="1050"
+                alt="Anastasiia in black velvet and pearls with a violin"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="about__content">
+            <div class="heading">
+              <p class="heading__eyebrow reveal">About me</p>
+              <h2 class="heading__title reveal" style="--delay: 0.1s">
+                Classical roots,<br /><em>modern edge</em>
+              </h2>
+            </div>
+            <!-- Тексты — заглушки, заменить на реальную биографию -->
+            <p class="about__lead reveal" style="--delay: 0.2s">
+              The violin is my voice — a way to express emotions, tell stories
+              and connect with people through music.
+            </p>
+            <p class="about__text reveal" style="--delay: 0.3s">
+              NASTASIYA is a violinist, composer and performing artist based in
+              Dubai, blending classical music with contemporary sounds, dance
+              and electronic music
+            </p>
+            <button
+              class="button about__toggle reveal"
+              style="--delay: 0.4s"
+              type="button"
+              aria-expanded="false"
+              aria-controls="about-more"
+            >
+              Full biography
+            </button>
+          </div>
+        </div>
+
+        <div class="about__more" id="about-more">
+          <div class="about__more-inner">
+            <div class="about__bio">
+              <p class="about__text">
+                NASTASIYA (Anastasiia Pinchuk) is a Russian violinist,
+                composer, performing artist and music project producer
+                based in Dubai, United Arab Emirates. Originally from
+                Nakhodka, a coastal city in the Russian Far East, she
+                brings together the elegance of classical music, the
+                freedom of movement and the energy of contemporary
+                sound. Her musical journey began at the age of seven,
+                when she first picked up the violin. A winner and
+                laureate of national and international music
+                competitions, NASTASIYA has been performing
+                professionally for over a decade.
+              </p>
+              <p class="about__text">
+                Her passion for music has taken her across the world,
+                performing both as a solo artist and as part of
+                musical ensembles in Russia, China, South and North
+                Korea, Thailand, Vietnam, India, Egypt, Saudi Arabia
+                and the United Arab Emirates.
+              </p>
+              <p class="about__text">
+                Her artistic vision is supported by both musical and
+                creative education. In 2019, she graduated in violin
+                performance from a music college in Vladivostok,
+                followed by a degree in Producing and Cultural Policy
+                from the Russian Presidential Academy of National
+                Economy and Public Administration (RANEPA) in Moscow
+                in 2023.
+              </p>
+              <p class="about__text">
+                What makes NASTASIYA distinctive as an artist is her
+                ability to combine live violin performance with dance,
+                transforming music into a visual and emotional
+                experience. This passion led her to establish
+                NASTASIYA SHOW in Russia in 2018 — her own artistic
+                project uniting live music, professional dancers,
+                choreography and visual storytelling. Today, based in
+                Dubai, NASTASIYA SHOW embraces a variety of artistic
+                styles, from classical ballet and contemporary dance
+                to oriental and Latin-inspired performances, many of
+                which are set to her original compositions and
+                remixes.
+              </p>
+              <p class="about__text">
+                As a composer and recording artist, NASTASIYA
+                continues to shape her own musical identity, drawing
+                inspiration from classical music, deep house, Afro
+                house, oriental sounds and her Slavic cultural roots.
+                Her debut single, Illusion, introduces listeners to an
+                atmospheric world of electronic music enriched with
+                oriental influences.
+              </p>
+              <p class="about__text">
+                Her creative curiosity has also led her into the world
+                of DJing, opening a new chapter in her musical
+                journey. Combining electronic music with live violin
+                and improvisation, she explores new ways of expressing
+                herself while remaining connected to her classical
+                roots.
+              </p>
+              <p class="about__text">
+                For NASTASIYA, music is more than sound. It is a
+                language of emotion, movement and imagination — a way
+                to tell stories without words, connect cultures and
+                touch hearts beyond borders.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item">Concerts</span>
+          <span class="marquee__item marquee__item_light">Private events</span>
+          <span class="marquee__item">Show programmes</span>
+          <span class="marquee__item marquee__item_light"
+            >Studio recordings</span
+          >
+          <span class="marquee__item">Festivals</span>
+          <span class="marquee__item">Concerts</span>
+          <span class="marquee__item marquee__item_light">Private events</span>
+          <span class="marquee__item">Show programmes</span>
+          <span class="marquee__item marquee__item_light"
+            >Studio recordings</span
+          >
+          <span class="marquee__item">Festivals</span>
+        </div>
+      </div>
+
+      <section class="music" id="music">
+        <div class="music__bg" data-parallax="0.2"></div>
+        <div class="music__inner">
+          <div class="music__release reveal">
+            <div class="music__disc"></div>
+            <img
+              class="music__cover"
+              src="Images/web/music-cover-720.jpg"
+              width="720"
+              height="1080"
+              alt="Release cover: Anastasiia with a violin in the sea at sunset"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="music__info">
+            <div class="heading heading_light">
+              <p class="heading__eyebrow reveal">Music</p>
+              <h2 class="heading__title reveal" style="--delay: 0.1s">
+                Beyond<br /><em>the strings</em>
+              </h2>
+            </div>
+            <p class="music__text reveal" style="--delay: 0.2s">
+              My music explores the fusion of classical influences, electronic
+              sounds and cultural inspirations. From original compositions and
+              contemporary violin arrangements to deep house, Afro house and
+              live DJ & Violin sets — each project reflects a different side of
+              my artistic identity. Discover my music on your favourite
+              streaming platform. Listen on Spotify · Apple Music · YouTube
+              Music
+            </p>
+            <ul class="music__list reveal" style="--delay: 0.3s">
+              <li>
+                <a
+                  class="music__track"
+                  href="https://www.youtube.com/watch?v=V8hCl84BYlw"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="music__track-num">01</span>
+                  <span class="music__track-name"
+                    >Four Seasons &mdash; Spring</span
+                  >
+                  <span class="music__track-meta"
+                    >Vivaldi &middot; violin trio</span
+                  >
+                  <span class="music__track-arrow" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="music__track"
+                  href="https://www.youtube.com/watch?v=Xb_ij2ceFd8"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="music__track-num">02</span>
+                  <span class="music__track-name">Over the Rainbow</span>
+                  <span class="music__track-meta">feat. Luz Veron</span>
+                  <span class="music__track-arrow" aria-hidden="true"></span>
+                </a>
+              </li>
+            </ul>
+            <a
+              class="button button_light reveal"
+              style="--delay: 0.4s"
+              href="https://www.youtube.com/@nastasiya_music"
+              target="_blank"
+              rel="noopener"
+              data-contact
+              >Listen on YouTube</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="programmes" id="programmes">
+        <div class="programmes__inner">
+          <div class="heading heading_light heading_center programmes__heading">
+            <p class="heading__eyebrow reveal">Programmes</p>
+            <h2 class="heading__title reveal" style="--delay: 0.1s">
+              One violin, <em>three stories</em>
+            </h2>
+          </div>
+
+          <!-- Клик по фото раскрывает под ними панель с видео (id панели — в aria-controls) -->
+          <div class="programmes__list">
+            <button
+              class="programmes__card reveal"
+              type="button"
+              aria-expanded="false"
+              aria-controls="programme-solo"
+            >
+              <img
+                class="programmes__image"
+                src="Images/web/dreads-900.jpg"
+                width="900"
+                height="1350"
+                alt=""
+                loading="lazy"
+              />
+              <span class="programmes__icon" aria-hidden="true"></span>
+              <span class="programmes__label">
+                <span class="programmes__name">Solo</span>
+                <span class="programmes__note">Live violin performance</span>
+              </span>
+            </button>
+            <button
+              class="programmes__card reveal"
+              type="button"
+              aria-expanded="false"
+              aria-controls="programme-show"
+            >
+              <img
+                class="programmes__image"
+                src="Images/web/grid_7-900.jpg"
+                width="900"
+                height="1396"
+                alt=""
+                loading="lazy"
+              />
+              <span class="programmes__icon" aria-hidden="true"></span>
+              <span class="programmes__label">
+                <span class="programmes__name">Show</span>
+                <span class="programmes__note">Violin &amp; dance performance</span>
+              </span>
+            </button>
+            <button
+              class="programmes__card reveal"
+              type="button"
+              aria-expanded="false"
+              aria-controls="programme-dj"
+            >
+              <img
+                class="programmes__image"
+                src="Images/web/grid_2-900.jpg"
+                width="900"
+                height="1350"
+                alt=""
+                loading="lazy"
+              />
+              <span class="programmes__icon" aria-hidden="true"></span>
+              <span class="programmes__label">
+                <span class="programmes__name">DJ &amp; Violin</span>
+                <span class="programmes__note">Live electronic music sets</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="programmes__stage">
+          <div class="programmes__body">
+            <div class="programmes__box">
+              <div
+                class="programmes__panel"
+                id="programme-solo"
+                role="region"
+                aria-label="Solo — videos"
+                hidden
+              >
+                <div class="programmes__videos">
+                  <div
+                    class="video-card"
+                    data-youtube="ACrUAoag3hQ"
+                    data-title="Always Remember Us This Way - Violin Cover by NASTASIYA | Studio Session in Dubai"
+                  >
+                    <button class="video-card__button" type="button">
+                      <img
+                        class="video-card__thumb"
+                        src="https://i.ytimg.com/vi/ACrUAoag3hQ/maxresdefault.jpg"
+                        alt=""
+                        loading="lazy"
+                      />
+                      <span class="video-card__play" aria-hidden="true"></span>
+                      <span class="video-card__caption">
+                        <span class="video-card__title">Always Remember Us This Way</span>
+                        <span class="video-card__meta">Violin cover &middot; Studio session in Dubai</span>
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    class="video-card"
+                    data-youtube="kxk7tmPZwdM"
+                    data-title="Ordinary - Emotional Violin Cover | Alex Warren by NASTASIYA"
+                  >
+                    <button class="video-card__button" type="button">
+                      <img
+                        class="video-card__thumb"
+                        src="https://i.ytimg.com/vi/kxk7tmPZwdM/maxresdefault.jpg"
+                        alt=""
+                        loading="lazy"
+                      />
+                      <span class="video-card__play" aria-hidden="true"></span>
+                      <span class="video-card__caption">
+                        <span class="video-card__title">Ordinary</span>
+                        <span class="video-card__meta">Violin cover &middot; Alex Warren</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="programmes__panel"
+                id="programme-show"
+                role="region"
+                aria-label="Show — videos"
+                hidden
+              >
+                <div class="programmes__videos">
+                  <div
+                    class="video-card"
+                    data-youtube="_YnrsrXQdSo"
+                    data-title="NASTASIYA SHOW | Violin &amp; Dance Show in Dubai"
+                  >
+                    <button class="video-card__button" type="button">
+                      <img
+                        class="video-card__thumb"
+                        src="https://i.ytimg.com/vi/_YnrsrXQdSo/maxresdefault.jpg"
+                        alt=""
+                        loading="lazy"
+                      />
+                      <span class="video-card__play" aria-hidden="true"></span>
+                      <span class="video-card__caption">
+                        <span class="video-card__title">Violin &amp; Dance Show</span>
+                        <span class="video-card__meta">Nastasiya Show &middot; Dubai</span>
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    class="video-card"
+                    data-youtube="sSekmygEMNU"
+                    data-title="NASTASIYA — ILLUSION (Official Music Video)"
+                  >
+                    <button class="video-card__button" type="button">
+                      <img
+                        class="video-card__thumb"
+                        src="https://i.ytimg.com/vi/sSekmygEMNU/maxresdefault.jpg"
+                        alt=""
+                        loading="lazy"
+                      />
+                      <span class="video-card__play" aria-hidden="true"></span>
+                      <span class="video-card__caption">
+                        <span class="video-card__title">Illusion</span>
+                        <span class="video-card__meta">Official music video</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="programmes__panel"
+                id="programme-dj"
+                role="region"
+                aria-label="DJ &amp; Violin — videos"
+                hidden
+              >
+                <div class="programmes__videos programmes__videos_single">
+                  <div
+                    class="video-card"
+                    data-youtube="OxomXr_cP4s"
+                    data-title="DJ &amp; VIOLIN LIVE SET | Afro House Sunset Mix 2026 | NASTASIYA"
+                  >
+                    <button class="video-card__button" type="button">
+                      <img
+                        class="video-card__thumb"
+                        src="https://i.ytimg.com/vi/OxomXr_cP4s/maxresdefault.jpg"
+                        alt=""
+                        loading="lazy"
+                      />
+                      <span class="video-card__play" aria-hidden="true"></span>
+                      <span class="video-card__caption">
+                        <span class="video-card__title">DJ &amp; Violin Live Set</span>
+                        <span class="video-card__meta">Afro House Sunset Mix 2026</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="programmes__more" data-contact>
+          <a
+            class="button button_light reveal"
+            href="https://www.youtube.com/@nastasiya_music"
+            target="_blank"
+            rel="noopener"
+            >All videos</a
+          >
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <div class="gallery__inner">
+          <div class="heading heading_center">
+            <p class="heading__eyebrow reveal">Gallery</p>
+            <h2 class="heading__title reveal" style="--delay: 0.1s">
+              Moments <em>in frame</em>
+            </h2>
+          </div>
+
+          <div class="gallery__grid">
+            <a
+              class="gallery__item reveal"
+              href="Images/web/grid_3-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/grid_3-900.jpg"
+                width="900"
+                height="1350"
+                alt="In a sparkling gold gown with an electric violin"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/stage-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/stage-900.jpg"
+                width="900"
+                height="600"
+                alt="Performing on stage with dancers in front of a big screen"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/grid_5-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/grid_5-900.jpg"
+                width="900"
+                height="1350"
+                alt="Close-up in pink with a white electric violin"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/grid_1-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/grid_1-900.jpg"
+                width="900"
+                height="1350"
+                alt="Playing the violin in a beam of blue light"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/grid_7-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/grid_7-900.jpg"
+                width="900"
+                height="1396"
+                alt="Dancers of the show in the desert"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/double-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/double-900.jpg"
+                width="900"
+                height="1350"
+                alt="Double exposure in a white dress"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/grid_2-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/grid_2-900.jpg"
+                width="900"
+                height="1350"
+                alt="DJ set with an electric violin at sunset"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/dreads-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/dreads-900.jpg"
+                width="900"
+                height="1350"
+                alt="In a red gown on a palace staircase with a violin"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/grid_4-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/grid_4-900.jpg"
+                width="900"
+                height="1350"
+                alt="In white feathers with a white electric violin"
+                loading="lazy"
+              />
+            </a>
+            <a
+              class="gallery__item reveal"
+              href="Images/web/grid_8-1800.jpg"
+            >
+              <img
+                class="gallery__image"
+                src="Images/web/grid_8-900.jpg"
+                width="900"
+                height="1350"
+                alt="In a blue tulle gown with an electric violin"
+                loading="lazy"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="footer__inner">
+        <div
+          class="footer__cta heading heading_light heading_center"
+          data-contact
+        >
+          <p class="heading__eyebrow reveal">Booking &amp; collaborations</p>
+          <h2 class="heading__title footer__title reveal" style="--delay: 0.1s">
+            Let&rsquo;s make your event<br /><em>unforgettable</em>
+          </h2>
+          <p class="footer__text reveal" style="--delay: 0.2s">
+            Concerts, private events, show programmes and recordings. Write to
+            me on WhatsApp &mdash; let&rsquo;s talk about your idea.
+          </p>
+          <!-- TODO: вписать номер WhatsApp вместо XXXXXXXXXXX (только цифры, с кодом страны) — здесь и ниже в списке соцсетей -->
+          <a
+            class="button button_filled reveal"
+            style="--delay: 0.3s"
+            href="https://wa.me/XXXXXXXXXXX"
+            target="_blank"
+            rel="noopener"
+            >Write on WhatsApp</a
+          >
+        </div>
+
+        <ul class="footer__social-list" data-contact>
+          <li>
+            <a
+              class="footer__social-link"
+              href="https://www.instagram.com/nastasiya/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <svg class="footer__social-icon" aria-hidden="true">
+                <use href="#icon-instagram" />
+              </svg>
+              <span class="footer__social-name">Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer__social-link"
+              href="https://www.instagram.com/nastasiya.show/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram Show"
+            >
+              <svg class="footer__social-icon" aria-hidden="true">
+                <use href="#icon-instagram" />
+              </svg>
+              <span class="footer__social-name">Instagram Show</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer__social-link"
+              href="https://www.tiktok.com/@nastasiya.music"
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok"
+            >
+              <svg class="footer__social-icon" aria-hidden="true">
+                <use href="#icon-tiktok" />
+              </svg>
+              <span class="footer__social-name">TikTok</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer__social-link"
+              href="https://www.youtube.com/@nastasiya_music"
+              target="_blank"
+              rel="noopener"
+              aria-label="YouTube"
+            >
+              <svg class="footer__social-icon" aria-hidden="true">
+                <use href="#icon-youtube" />
+              </svg>
+              <span class="footer__social-name">YouTube</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer__social-link"
+              href="https://nastasiya.taplink.site/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Taplink"
+            >
+              <svg class="footer__social-icon" aria-hidden="true">
+                <use href="#icon-link" />
+              </svg>
+              <span class="footer__social-name">Taplink</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer__social-link"
+              href="https://wa.me/XXXXXXXXXXX"
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+            >
+              <svg class="footer__social-icon" aria-hidden="true">
+                <use href="#icon-whatsapp" />
+              </svg>
+              <span class="footer__social-name">WhatsApp</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="footer__bottom">
+          <a class="footer__logo" href="#top">Anastasiia Pinchuk</a>
+          <nav class="footer__nav" aria-label="Footer">
+            <a class="footer__link" href="#about">About</a>
+            <a class="footer__link" href="#music">Music</a>
+            <a class="footer__link" href="#programmes">Programmes</a>
+            <a class="footer__link" href="#gallery">Gallery</a>
+          </nav>
+          <p class="footer__copyright">
+            &copy; <span class="footer__year">2024</span> Anastasiia Pinchuk
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <img class="lightbox__image" src="" alt="" />
+      <p class="lightbox__counter"></p>
+      <button
+        class="lightbox__btn lightbox__btn_close"
+        type="button"
+        aria-label="Close"
+      ></button>
+      <button
+        class="lightbox__btn lightbox__btn_prev"
+        type="button"
+        aria-label="Previous photo"
+      ></button>
+      <button
+        class="lightbox__btn lightbox__btn_next"
+        type="button"
+        aria-label="Next photo"
+      ></button>
+    </dialog>
+
+    <script src="./header.js" defer></script>
+    <script src="./media.js" defer></script>
+    <script src="./animation.js" defer></script>
   </body>
 </html>

@@ -10,5 +10,5 @@
 
 /* если видео не стартовало (энергосбережение, ошибка сети) — показываем фото */
 .hero__media_fallback {
-  background-image: url("../../../../../Images/web/sofa-1920.jpg");
+  background-image: url("../../../Images/web/sofa-1920.jpg");
 }

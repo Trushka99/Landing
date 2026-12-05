@@ -2,6 +2,6 @@
   position: absolute;
   inset: -12% 0;
   z-index: -2;
-  background: url("../../../../../Images/web/music-bg-2000.jpg") center / cover no-repeat;
+  background: url("../../../Images/web/music-bg-2000.jpg") center / cover no-repeat;
   will-change: transform;
 }

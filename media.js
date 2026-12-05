@@ -45,11 +45,12 @@ soundButton.addEventListener("click", () => {
   soundLabel.textContent = isOn ? "Sound off" : "Sound on";
 });
 
-// не крутим видео (и звук), когда первый экран ушёл из вида
+// беззвучный фон не крутим, когда первый экран ушёл из вида (экономим ресурсы);
+// если включён звук — музыка играет дальше, пока листают страницу
 new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) {
     if (!reducedMotion || !heroVideo.muted) heroVideo.play().catch(() => {});
-  } else {
+  } else if (heroVideo.muted) {
     heroVideo.pause();
   }
 }).observe(hero);
@@ -65,6 +66,9 @@ function playVideo(card) {
     "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
   iframe.referrerPolicy = "strict-origin-when-cross-origin";
   iframe.allowFullscreen = true;
+
+  // чтобы не играли два звука сразу: фоновое видео со звуком встаёт на паузу
+  if (!heroVideo.muted) heroVideo.pause();
 
   button.hidden = true;
   card.classList.add("video-card_playing");
